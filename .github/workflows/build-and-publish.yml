@@ -57,9 +57,20 @@ jobs:
           set -euo pipefail
 
           if [[ "${{ github.event_name }}" == "push" ]]; then
-            # Push trigger: detect changed packages
+            # Push trigger: only build changed packages whose directory still exists
             changed_files=$(git diff --name-only HEAD^ HEAD || git diff --name-only HEAD)
-            packages=$(echo "${changed_files}" | grep -E '^pkgs/[^/]+/(PKGBUILD|\.SRCINFO)$' | cut -d'/' -f2 | sort -u | jq -R -s -c 'split("\n")[:-1]')
+            mapfile -t changed_pkgs < <(printf '%s\n' "${changed_files}" | grep -E '^pkgs/[^/]+/(PKGBUILD|\.SRCINFO)$' | cut -d'/' -f2 | sort -u)
+            existing_pkgs=()
+            for p in "${changed_pkgs[@]}"; do
+              if [[ -d "pkgs/${p}" ]]; then
+                existing_pkgs+=("${p}")
+              fi
+            done
+            if [[ ${#existing_pkgs[@]} -eq 0 ]]; then
+              packages='[]'
+            else
+              packages=$(printf '%s\n' "${existing_pkgs[@]}" | jq -R -s -c 'split("\n")[:-1]')
+            fi
             echo "packages=${packages}" >> "${GITHUB_OUTPUT}"
             echo "Push trigger: building changed packages: ${packages}"
             exit 0
