@@ -25,9 +25,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y shellcheck shfmt
 
-      - name: Setup actionlint
-        uses: rhysd/action-setup-actionlint@v1
-
       - name: Run lint.sh
         run: |
           bash scripts/lint.sh --verbose
