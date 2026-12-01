@@ -2,7 +2,7 @@
 
 # aur-auto
 
-[![AUR Maintainer](https://img.shields.io/badge/AUR-xifan-1793D1?logo=arch-linux&logoColor=white)](https://aur.archlinux.org/packages?SeB=m&K=xifan)
+[![AUR Maintainer](https://img.shields.io/badge/AUR-hup2c-1793D1?logo=arch-linux&logoColor=white)](https://aur.archlinux.org/packages?SeB=m&K=hup2c)
 
 Automation toolkit for maintaining Arch User Repository packages with GitHub Actions.
 
@@ -11,23 +11,11 @@ Automation toolkit for maintaining Arch User Repository packages with GitHub Act
 - Regenerate PKGBUILD metadata, build packages in clean chroots, and publish to AUR.
 
 ## Maintainers
-- xifan `<xifan2333@gmail.com>`
+- hup2c `<huping@cmict.chinamobile.com>`
 
 ## Packages
 | Package | Description | Upstream | Version | Build Status |
 | --- | --- | --- | --- | --- |
-| `awesun-bin` | AweSun remote control client for Linux (Unofficial Community Package) | `awesun` | 16.5.0.30560 | [![Build Status](https://img.shields.io/github/actions/workflow/status/xifan2333/aur-auto/build-and-publish.yml?branch=main&logo=github&label=build)](https://github.com/xifan2333/aur-auto/actions/workflows/build-and-publish.yml) |
-| `dmnotifier-bin` | Cross-platform live-stream danmaku notifier client based on UniBarrage | `dmnotifier` | 1.5.0 | [![Build Status](https://img.shields.io/github/actions/workflow/status/xifan2333/aur-auto/build-and-publish.yml?branch=main&logo=github&label=build)](https://github.com/xifan2333/aur-auto/actions/workflows/build-and-publish.yml) |
-| `fcitx5-vinput-bin` | Offline voice input addon for Fcitx5 with optional OpenAI-compatible postprocess | `fcitx5-vinput` | 2.4.2 | [![Build Status](https://img.shields.io/github/actions/workflow/status/xifan2333/aur-auto/build-and-publish.yml?branch=main&logo=github&label=build)](https://github.com/xifan2333/aur-auto/actions/workflows/build-and-publish.yml) |
-| `fcitx5-vinput-lite-bin` | Voice input addon for Fcitx5, built without local ASR (binary release) | `fcitx5-vinput-lite` | 2.4.2 | [![Build Status](https://img.shields.io/github/actions/workflow/status/xifan2333/aur-auto/build-and-publish.yml?branch=main&logo=github&label=build)](https://github.com/xifan2333/aur-auto/actions/workflows/build-and-publish.yml) |
-| `ftty-bin` | Ultra-lightweight minimalist Wayland terminal emulator with native Kitty graphics protocol | `ftty` | 0.4.7 | [![Build Status](https://img.shields.io/github/actions/workflow/status/xifan2333/aur-auto/build-and-publish.yml?branch=main&logo=github&label=build)](https://github.com/xifan2333/aur-auto/actions/workflows/build-and-publish.yml) |
-| `hapi-git` | App for agentic coding - access coding agent anywhere (Built from source) | `hapi-git` | 0.34.0 | [![Build Status](https://img.shields.io/github/actions/workflow/status/xifan2333/aur-auto/build-and-publish.yml?branch=main&logo=github&label=build)](https://github.com/xifan2333/aur-auto/actions/workflows/build-and-publish.yml) |
-| `herdr-corral-bin` | VS Code-style terminal workbench plugin for Herdr (Explorer / SCM / GitHub) | `herdr-corral` | 0.1.11 | [![Build Status](https://img.shields.io/github/actions/workflow/status/xifan2333/aur-auto/build-and-publish.yml?branch=main&logo=github&label=build)](https://github.com/xifan2333/aur-auto/actions/workflows/build-and-publish.yml) |
-| `kdenlive-appimage-pure` | A non-linear video editor for Linux using the MLT video framework (AppImage build) | `kdenlive` | 26.08.2 | [![Build Status](https://img.shields.io/github/actions/workflow/status/xifan2333/aur-auto/build-and-publish.yml?branch=main&logo=github&label=build)](https://github.com/xifan2333/aur-auto/actions/workflows/build-and-publish.yml) |
-| `kiro-account-manager-bin` | Kiro IDE account manager - multi-account switching and quota monitoring (Unofficial Community Package) | `kiro-account-manager` | 1.9.2 | [![Build Status](https://img.shields.io/github/actions/workflow/status/xifan2333/aur-auto/build-and-publish.yml?branch=main&logo=github&label=build)](https://github.com/xifan2333/aur-auto/actions/workflows/build-and-publish.yml) |
-| `roxybrowser-bin` | Premier Antidetect Browser - Streamline Your Workflow Effortlessly (Unofficial Community Package) | `roxybrowser` | 4.0.9 | [![Build Status](https://img.shields.io/github/actions/workflow/status/xifan2333/aur-auto/build-and-publish.yml?branch=main&logo=github&label=build)](https://github.com/xifan2333/aur-auto/actions/workflows/build-and-publish.yml) |
-| `unibarrage-bin` | High-performance real-time proxy tool to unify live barrage data collection across multiple streaming platforms | `unibarrage` | 1.1.1 | [![Build Status](https://img.shields.io/github/actions/workflow/status/xifan2333/aur-auto/build-and-publish.yml?branch=main&logo=github&label=build)](https://github.com/xifan2333/aur-auto/actions/workflows/build-and-publish.yml) |
-| `wayhud-bin` | Universal modern suckless Wayland on-screen HUD (GTK CSS styled) | `wayhud` | 0.1.3 | [![Build Status](https://img.shields.io/github/actions/workflow/status/xifan2333/aur-auto/build-and-publish.yml?branch=main&logo=github&label=build)](https://github.com/xifan2333/aur-auto/actions/workflows/build-and-publish.yml) |
-| `xrwm-bin` | A River 0.4 Wayland window manager inspired by river-classic with composable shell CLI configuration | `xrwm` | 0.1.13 | [![Build Status](https://img.shields.io/github/actions/workflow/status/xifan2333/aur-auto/build-and-publish.yml?branch=main&logo=github&label=build)](https://github.com/xifan2333/aur-auto/actions/workflows/build-and-publish.yml) |
+| `motty-bin` | SSH, SFTP, port forwarding, VNC/RDP and AI assistant in one native window | `motty-bin` | 0.4.47 | [![Build Status](https://img.shields.io/github/actions/workflow/status/hup2c/aur-auto/build-and-publish.yml?branch=main&logo=github&label=build)](https://github.com/hup2c/aur-auto/actions/workflows/build-and-publish.yml) |
 
 Regenerate this README after documentation or metadata changes with `scripts/build-readme.sh`.

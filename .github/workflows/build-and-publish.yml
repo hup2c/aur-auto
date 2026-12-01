@@ -2,8 +2,8 @@ name: Build and Publish to AUR
 
 on:
   schedule:
-    # Run daily at 00:00 UTC
-    - cron: '0 0 * * *'
+    # Run daily at 03:17 UTC (off the top of the hour to avoid load-based drops)
+    - cron: '17 3 * * *'
   push:
     branches:
       - main
@@ -177,7 +177,7 @@ jobs:
             archlinux:latest \
             bash -lc '
               set -euo pipefail
-              pacman -Syu --noconfirm --needed base-devel namcap curl git fcitx5 pipewire systemd-libs sudo
+              pacman -Syu --noconfirm --needed base-devel namcap curl git sudo
               useradd -m builder
               printf "builder ALL=(ALL) NOPASSWD: ALL\n" > /etc/sudoers.d/builder
               chmod 440 /etc/sudoers.d/builder
@@ -256,6 +256,8 @@ jobs:
           for pattern in "*.install" "*.patch" "*.sh" "*.service"; do
             for file in "${pkg_dir}"/${pattern}; do
               if [[ -f "${file}" ]]; then
+                # upstream.sh is aur-auto tooling, never an AUR package asset
+                [[ "$(basename "${file}")" == "upstream.sh" ]] && continue
                 assets="${assets}"$'\n'"${file}"
               fi
             done
