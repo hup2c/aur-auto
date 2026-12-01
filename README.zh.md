@@ -11,7 +11,7 @@
 - 自动更新 PKGBUILD 元数据，在 clean chroot 中构建并推送至 AUR。
 
 ## 维护者
-- hup2c `<huping@cmict.chinamobile.com>`
+- hup2c `<hup@dr.com>`
 
 ## 软件包
 | Package | Description | Upstream | Version | Build Status |

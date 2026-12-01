@@ -11,7 +11,7 @@ Automation toolkit for maintaining Arch User Repository packages with GitHub Act
 - Regenerate PKGBUILD metadata, build packages in clean chroots, and publish to AUR.
 
 ## Maintainers
-- hup2c `<huping@cmict.chinamobile.com>`
+- hup2c `<hup@dr.com>`
 
 ## Packages
 | Package | Description | Upstream | Version | Build Status |
