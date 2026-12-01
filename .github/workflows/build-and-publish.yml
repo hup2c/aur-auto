@@ -2,8 +2,8 @@ name: Build and Publish to AUR
 
 on:
   schedule:
-    # Run daily at 03:17 UTC (off the top of the hour to avoid load-based drops)
-    - cron: '17 3 * * *'
+    # Every 10 minutes; GitHub's floor is 5 min but frequent runs may be delayed/dropped
+    - cron: '*/10 * * * *'
   push:
     branches:
       - main
@@ -28,6 +28,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   check-and-prepare:

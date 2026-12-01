@@ -23,7 +23,17 @@ _dl() {
 
 pkg_detect_latest() {
 	local api="https://api.github.com/repos/${_UPSTREAM_REPO}/releases/latest"
-	local json ver
+	local tag_url ver json
+
+	# 先读 releases/latest 的跳转地址，不消耗 API 配额
+	if tag_url="$(_dl -o /dev/null -w '%{url_effective}' "https://github.com/${_UPSTREAM_REPO}/releases/latest" 2>/dev/null)"; then
+		ver="${tag_url##*/}"
+		ver="${ver#v}"
+		if [[ $ver =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+			printf '%s\n' "$ver"
+			return 0
+		fi
+	fi
 
 	json="$(_dl "$api")" || return 1
 	ver="$(printf '%s\n' "$json" | grep -Po '"tag_name":\s*"v?\K[0-9]+\.[0-9]+\.[0-9]+')"
