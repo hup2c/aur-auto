@@ -2,8 +2,10 @@ name: Build and Publish to AUR
 
 on:
   schedule:
-    # Every 10 minutes; GitHub's floor is 5 min but frequent runs may be delayed/dropped
-    - cron: '*/10 * * * *'
+    # 08:00-20:00 Asia/Shanghai (UTC+8, no DST) every 15 min, expressed in UTC:
+    #   00:00-11:45 UTC = 08:00-19:45 CST, plus 12:00 UTC = 20:00 CST
+    - cron: '*/15 0-11 * * *'
+    - cron: '0 12 * * *'
   push:
     branches:
       - main
