@@ -2,9 +2,7 @@ name: Build and Publish to AUR
 
 on:
   schedule:
-    # Every 15 min over CST 08:00 -> next-day 03:59 (UTC 00:00-19:45), Asia/Shanghai UTC+8 no DST.
-    # Skips the CST 04:00-08:00 dead zone (upstream historically never releases there).
-    - cron: '*/15 0-19 * * *'
+    - cron: '*/15 * * * *'
   push:
     branches:
       - main
